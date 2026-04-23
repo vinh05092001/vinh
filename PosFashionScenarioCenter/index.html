@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS Fashion Scenario Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <main class="app-shell">
+    <header class="topbar card">
+      <div>
+        <p class="eyebrow">POS Business Validation</p>
+        <h1>35 Kịch Bản Bán Hàng Thời Trang</h1>
+        <p class="subtitle">Xác nhận áp dụng, diễn giải nghiệp vụ, chỉnh sửa, thêm hoặc xóa kịch bản ngay trên cùng một màn hình.</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="addScenarioBtn" class="btn primary">+ Thêm Kịch Bản</button>
+        <button id="exportBtn" class="btn soft">Xuất JSON</button>
+        <button id="resetBtn" class="btn danger">Khôi Phục 35 Mẫu Gốc</button>
+      </div>
+    </header>
+
+    <section class="summary-grid">
+      <article class="summary-card card">
+        <p>Tổng kịch bản</p>
+        <strong id="sumTotal">0</strong>
+      </article>
+      <article class="summary-card card">
+        <p>Đã xác nhận áp dụng</p>
+        <strong id="sumApply">0</strong>
+      </article>
+      <article class="summary-card card">
+        <p>Không áp dụng</p>
+        <strong id="sumNotApply">0</strong>
+      </article>
+      <article class="summary-card card">
+        <p>Chưa xác nhận</p>
+        <strong id="sumPending">0</strong>
+      </article>
+    </section>
+
+    <section class="workbench">
+      <aside class="left-panel card">
+        <div class="filter-row">
+          <input id="searchInput" type="text" placeholder="Tìm theo mã, tên kịch bản, diễn giải business..." />
+        </div>
+        <div class="filter-row two-cols">
+          <select id="groupFilter"></select>
+          <select id="statusFilter">
+            <option value="all">Tất cả trạng thái</option>
+            <option value="apply">Có áp dụng</option>
+            <option value="not_apply">Không áp dụng</option>
+            <option value="pending">Chưa xác nhận</option>
+          </select>
+        </div>
+        <div id="scenarioList" class="scenario-list"></div>
+      </aside>
+
+      <section id="detailPanel" class="detail-panel card">
+        <div class="empty-state">
+          <h2>Chọn một kịch bản để bắt đầu</h2>
+          <p>Panel này sẽ hiển thị diễn giải business đầy đủ và form xác nhận cho từng case.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="addDialog">
+    <form id="addForm" method="dialog">
+      <h3>Thêm kịch bản mới</h3>
+      <label>Tên kịch bản</label>
+      <input id="newTitle" type="text" required />
+
+      <label>Nhóm</label>
+      <input id="newGroup" type="text" placeholder="Ví dụ: IX. Kịch bản mở rộng" required />
+
+      <label>Diễn giải business</label>
+      <textarea id="newBusiness" rows="4" required></textarea>
+
+      <menu>
+        <button value="cancel" class="btn soft" type="button" id="cancelAddBtn">Hủy</button>
+        <button value="default" class="btn primary" type="submit">Tạo kịch bản</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
